@@ -1,0 +1,17 @@
+// seccomp runs before raw_syscalls:sys_enter, so denied calls never show up here.
+// x86-64 syscall numbers. host/run.sh fills in __CGROUP__.
+BEGIN { printf("READY\n"); }
+
+tracepoint:raw_syscalls:sys_enter /cgroup == cgroupid("__CGROUP__")/
+{
+  @nr[args.id] = count();
+  @comm[comm] = count();
+  if (args.id == 272 && (args.args[0] & 0x10000000)) { @hit["unshare_newuser"] = count(); }
+  if (args.id == 41 && args.args[0] == 16 && args.args[2] == 12) { @hit["netlink_netfilter"] = count(); }
+  if (args.id == 41 && args.args[0] == 38) { @hit["af_alg_socket"] = count(); }
+  if (args.id == 41 && args.args[0] == 10 && (args.args[1] & 0xf) == 2) { @hit["inet6_udp_socket"] = count(); }
+  if (args.id == 54 && args.args[1] == 17 && args.args[2] == 1) { @hit["udp_cork"] = count(); }
+  if (args.id == 202 && ((args.args[1] & 0x7f) == 6 || (args.args[1] & 0x7f) == 13)) { @hit["futex_lock_pi"] = count(); }
+  if (args.id == 425) { @hit["io_uring_setup"] = count(); }
+  if (args.id == 275) { @hit["splice"] = count(); }
+}

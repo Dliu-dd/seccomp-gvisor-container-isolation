@@ -1,0 +1,1 @@
+{"task": "diverse", "arch": "x86_64", "result": {"ok": true, "threads": true, "mmap_anon": true, "mmap_file": true, "unix_socketpair": true, "tcp_loopback": true, "subprocess": true, "listdir": true}}

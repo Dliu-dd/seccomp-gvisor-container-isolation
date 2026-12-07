@@ -1,0 +1,13 @@
+date_utc=2026-12-07T12:53:49Z
+kernel=Linux 7.0.0-44-generic x86_64
+os=Ubuntu 26.04.1 LTS
+cpu=AMD Ryzen 9 9950X 16-Core Processor
+docker_server=29.1.3
+runc=runc version 1.4.0-0ubuntu1
+runsc=runsc version release-20261130.0
+bpftrace=bpftrace v0.25.0
+apparmor_restrict_unprivileged_userns=1
+image=sha256:225f648460d905c276a4337097a28ff2a45315d5f6d04ef261d116bf46d6e82f
+nginx=nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+redis=redis@sha256:87c61606a75b9881ae72965b6c1e3a6d676294877cad108035812c34b06b7434
+reps=3
